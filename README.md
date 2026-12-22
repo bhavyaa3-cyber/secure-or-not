@@ -46,14 +46,3 @@ The stage screen also provides the room roster/count, activity controls, and a *
 - `public/stage.html`, `public/stage.js`, `public/stage.css` — projector and host controls.
 - `SECURITY.md` — simulation limits and safe-use guidance.
 
-## GitHub and local checks
-
-The repository has no third-party runtime dependencies. Generated room codes and host keys are created at startup, not committed to the repository. The `.gitignore` excludes local caches, environment files, the generated ZIP archive, and the separate `uploads/` folder.
-
-Before committing changes, run:
-
-```bash
-npm run check
-```
-
-Then inspect what Git will include with `git status --short` and `git diff --check`. Do not commit real credentials, classroom personal data, or generated session data. No software license has been selected yet; add a `LICENSE` file if you intend to grant reuse rights to others.
