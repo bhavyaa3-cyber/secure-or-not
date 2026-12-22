@@ -1,0 +1,13 @@
+{
+  "name": "secure-or-not-classroom-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-network interactive HTTP vs HTTPS classroom workshop for up to 150 students",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/stage.js"
+  }
+}
