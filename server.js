@@ -26,7 +26,7 @@ function stateFor(s, stage=false) { return {roomCode, active, startedAt, count:s
 function htmlMime(ext) { return ({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'})[ext] || 'application/octet-stream'; }
 
 const server = http.createServer(async (req,res)=>{
-  const url = new URL(req.url,'http://localhost');
+    let url; try { url = new URL(req.url,'http://localhost'); decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end('Bad request'); }
   if (req.method==='OPTIONS') { res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type,X-Session-Token','Access-Control-Allow-Methods':'GET,POST,OPTIONS'}); return res.end(); }
   if (url.pathname.startsWith('/api/')) {
     try {
